@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="description" content="MEMORY — личный архив воспоминаний" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>MEMORY — твоя память</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MEMORY — главная"><span class="brand-mark">m</span><span>MEMORY</span></a>
+      <button class="avatar" id="profileShortcut" aria-label="Профиль">А</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="home">
+        <div class="greeting"><p class="eyebrow" id="todayLabel">ТВОЯ ЛИЧНАЯ ПАМЯТЬ</p><h1>Сохраняй важное.<br><span>Находи мгновенно.</span></h1><p class="muted intro">Все моменты, к которым хочется возвращаться.</p></div>
+        <label class="searchbox"><span class="search-icon">⌕</span><input id="homeSearch" type="search" placeholder="Найти воспоминание..." autocomplete="off"><kbd>↵</kbd></label>
+        <div class="section-head"><div><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2>Недавнее</h2></div><button class="text-button" data-go="archive">Весь архив <span>↗</span></button></div>
+        <div class="memory-grid" id="recentGrid"></div>
+        <div class="quote-card"><div class="quote-symbol">“</div><p>Некоторые моменты хочется<br>сохранить навсегда.</p><span>MEMORY · YOUR SECOND BRAIN</span></div>
+      </section>
+
+      <section class="screen" id="search">
+        <p class="eyebrow">ПОИСК ПО АРХИВУ</p><h1>Что ищем?</h1><label class="searchbox large"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Например, море, друзья, лето..."></label>
+        <div class="chips"><button class="chip" data-query="Путешествия">Путешествия</button><button class="chip" data-query="Друзья">Друзья</button><button class="chip" data-query="Природа">Природа</button><button class="chip" data-query="Город">Город</button></div>
+        <div class="section-head"><div><p class="eyebrow">РЕЗУЛЬТАТЫ</p><h2 id="resultTitle">Все воспоминания</h2></div></div><div class="memory-grid" id="searchGrid"></div>
+        <p class="note">Сейчас работает поиск по названиям, описаниям и категориям. Семантический AI-поиск подключается отдельно.</p>
+      </section>
+
+      <section class="screen" id="archive">
+        <p class="eyebrow">ТВОЯ ИСТОРИЯ</p><h1>Архив</h1><div class="archive-toolbar"><span class="muted" id="archiveCount">0 воспоминаний</span><select id="sortSelect" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option></select></div>
+        <div class="memory-grid" id="archiveGrid"></div>
+        <div class="empty-state" id="emptyArchive" hidden><div class="empty-icon">✳</div><h3>Здесь появятся твои моменты</h3><p>Добавь первое воспоминание — и оно останется с тобой.</p><button class="primary" data-go="add">Добавить момент</button></div>
+      </section>
+
+      <section class="screen" id="add">
+        <p class="eyebrow">НОВАЯ ГЛАВА</p><h1>Добавить<br><span>воспоминание.</span></h1>
+        <form id="memoryForm" class="form-card">
+          <label class="upload-zone" for="photoInput"><span class="upload-plus">＋</span><strong>Добавить фотографии</strong><small>Выбери изображения на устройстве</small><input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+          <div id="photoPreview" class="photo-preview"></div>
+          <label class="field">Название<input name="title" required maxlength="70" placeholder="Например, поездка к морю"></label>
+          <label class="field">Описание<textarea name="description" rows="3" maxlength="300" placeholder="Что хочется запомнить?"></textarea></label>
+          <div class="field-row"><label class="field">Дата<input name="date" type="date" required></label><label class="field">Категория<select name="category"><option>Личное</option><option>Путешествия</option><option>Друзья</option><option>Семья</option><option>Природа</option><option>Город</option></select></label></div>
+          <button class="primary full" type="submit">Сохранить воспоминание <span>↗</span></button>
+        </form>
+        <p class="note">Фотографии сохраняются локально в этом браузере. Не добавляй сюда конфиденциальные изображения на общем устройстве.</p>
+      </section>
+
+      <section class="screen" id="profile">
+        <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p><h1>Профиль</h1><div class="profile-card"><div class="profile-avatar">А</div><div><h2>Мой MEMORY</h2><p class="muted">Личный архив воспоминаний</p></div></div>
+        <div class="stats"><div><strong id="statMemories">0</strong><span>моментов</span></div><div><strong id="statPhotos">0</strong><span>фотографий</span></div><div><strong>∞</strong><span>историй</span></div></div>
+        <p class="eyebrow plan-label">ПЛАНЫ MEMORY</p><div class="plan"><div><strong>Plus</strong><span>Для личной коллекции</span></div><b>449 ₽<small>/мес.</small></b></div><div class="plan featured"><div><strong>Pro <em>ПОПУЛЯРНЫЙ</em></strong><span>Больше пространства и возможностей</span></div><b>899 ₽<small>/мес.</small></b></div><div class="plan"><div><strong>Family</strong><span>Общее пространство для семьи</span></div><b>1 299 ₽<small>/мес.</small></b></div>
+        <p class="note">Подписки пока представлены как макет. Оплата, аккаунты и облачная синхронизация ещё не подключены.</p>
+        <button class="secondary full" id="exportButton">Экспортировать список воспоминаний</button><button class="danger full" id="clearButton">Очистить локальные данные</button>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Основная навигация"><button class="tab active" data-tab="home"><span>⌂</span>Главная</button><button class="tab" data-tab="search"><span>⌕</span>Поиск</button><button class="tab add-tab" data-tab="add"><span>＋</span></button><button class="tab" data-tab="archive"><span>▤</span>Архив</button><button class="tab" data-tab="profile"><span>◯</span>Профиль</button></nav>
+  </div>
+  <dialog id="detailDialog" class="detail-dialog"><button class="close-dialog" id="closeDialog" aria-label="Закрыть">×</button><div id="detailContent"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
